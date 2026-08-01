@@ -17,7 +17,7 @@ This repository builds a static, fully responsive developer portfolio site for G
   - `templates/partials/` - Sub-components (experience timeline items, project cards, modals, skills)
   - `templates/redirect.html` - Template used for generating clean redirects
 - `index.html` - Recompiled static output page deployed to GitHub Pages
-- `pfp.jpg` - Profile image placeholder
+- `pfp.png` - Profile image placeholder
 
 ---
 
@@ -42,7 +42,7 @@ Open `site.toml` in your favorite code editor and customize the data fields:
 - **Projects**: Define project cards. You can include links, categories, skills badges, description details, and even image/video gallery slides for modal overlays.
 
 > [!TIP]
-> Replace the placeholder `pfp.jpg` with your own profile picture.
+> Replace the placeholder `pfp.png` with your own profile picture.
 
 ### 4. Build and Preview Locally
 To compile the template locally and preview your changes:
@@ -71,7 +71,7 @@ To publish your site online:
 3. Under **Build and deployment** -> **Source**, select **GitHub Actions**.
 4. Run `python3 generator.py` locally and commit/push your changes (including the updated `index.html` file) to the `main` branch:
    ```bash
-   git add site.toml index.html pfp.jpg
+   git add site.toml index.html pfp.png
    git commit -m "Update profile details"
    git push origin main
    ```

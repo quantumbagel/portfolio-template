@@ -3,12 +3,12 @@ lang = "en"
 
 [meta]
 description = "John Doe, Software Engineer."
-favicon = "pfp.jpg"
+favicon = "pfp.png"
 
 [user]
 name = "John Doe"
 headline = "Software Engineer"
-profile_image = "pfp.jpg"
+profile_image = "pfp.png"
 
 [user.social]
 github = "https://github.com/johndoe"

@@ -402,7 +402,7 @@ def build_index_context(config: dict[str, Any]) -> dict[str, Any]:
     user = {
         "name": "Your Name",
         "headline": "Your headline",
-        "profile_image": "pfp.jpg",
+        "profile_image": "pfp.png",
         **user_config,
     }
     user["social"] = {
