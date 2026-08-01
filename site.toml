@@ -1,0 +1,188 @@
+[site]
+lang = "en"
+
+[meta]
+description = "John Doe, Software Engineer."
+favicon = "pfp.jpg"
+
+[user]
+name = "John Doe"
+headline = "Software Engineer"
+profile_image = "pfp.jpg"
+
+[user.social]
+github = "https://github.com/johndoe"
+linkedin = "https://www.linkedin.com/in/johndoe"
+discord = "https://discordapp.com/users/johndoe"
+resume = "resume"
+
+[sections]
+about_title = "About"
+experience_title = "Experience"
+projects_title = "Projects"
+skills_title = "Skills"
+contact_title = "Contact"
+no_projects = "No projects found matching your criteria."
+
+[skills_categories]
+languages = "Languages"
+technologies = "Technologies"
+tools = "Tools"
+
+[contact]
+form_action = "https://formspree.io/f/your_form_id"
+submit_label = "Send Message"
+
+[footer]
+text = "Made with <3 by @johndoe."
+
+[content]
+about = [
+  "Hello! I'm <strong class='text-gray-800 dark:text-white'>John Doe</strong>, a software engineer passionate about building high-quality, open-source web applications and developer tools.",
+  "I have experience in full-stack development, database design, and systems automation. Feel free to explore my projects and get in touch if you'd like to collaborate!"
+]
+
+taglines = [
+  "is a Software Engineer",
+  "builds open-source tools",
+  "is a coffee lover ☕",
+  "enjoys learning new technologies",
+  "loves solving complex problems"
+]
+
+
+[[experiences]]
+title = "Senior Software Engineer @ TechCorp"
+link = "https://example.com"
+date = "2024 - Present"
+description = "Lead developer for a cloud-based microservices platform serving millions of active users. Designed scalable REST APIs and optimized database queries."
+
+[[experiences]]
+title = "Software Engineer @ StartupInc"
+link = "https://example.com"
+date = "2022 - 2024"
+description = "Developed and maintained full-stack web applications using React, Python, and PostgreSQL. Automated CI/CD pipelines to improve deployment efficiency."
+
+[[experiences]]
+title = "BS in Computer Science @ University"
+link = "https://example.com"
+date = "2018 - 2022"
+description = "Graduated with honors. Focused on algorithms, database systems, and software engineering principles."
+
+
+[[skills.languages]]
+name = "Python"
+icon = "devicon-python-plain"
+level = "Expert"
+start_date = "2020-01-01"
+details = "Experienced in developing REST APIs, automation scripts, and data processing pipelines. Used extensively in web scraping and machine learning projects."
+projects = ["Project Alpha", "Project Gamma"]
+
+[[skills.languages]]
+name = "JavaScript"
+icon = "devicon-javascript-plain"
+level = "Advanced"
+start_date = "2021-01-01"
+details = "Proficient in building interactive frontend interfaces and modern web applications with Node.js and React."
+projects = ["Project Alpha", "Project Beta"]
+
+[[skills.languages]]
+name = "SQL"
+icon = "database"
+level = "Advanced"
+start_date = "2021-01-01"
+details = "Strong experience in designing relational schemas, writing optimized queries, and managing PostgreSQL/MySQL instances."
+projects = ["Project Alpha"]
+
+
+[[skills.technologies]]
+name = "Docker"
+icon = "devicon-docker-plain"
+level = "Expert"
+start_date = "2022-01-01"
+details = "Skilled in containerizing applications, writing multi-stage Dockerfiles, and orchestrating multi-container systems with Docker Compose."
+projects = ["Project Alpha", "Project Beta"]
+
+[[skills.technologies]]
+name = "Git"
+icon = "devicon-git-plain"
+level = "Advanced"
+start_date = "2020-01-01"
+details = "Experienced in version control workflows, branching strategies, and configuring CI/CD automation in GitHub Actions."
+projects = ["Project Alpha", "Project Beta", "Project Gamma"]
+
+
+[[skills.tools]]
+name = "VS Code"
+icon = "devicon-vscode-plain"
+level = "Expert"
+start_date = "2020-01-01"
+details = "Primary IDE for daily development, configured with custom linting, debugging, and productivity extensions."
+projects = ["Project Alpha", "Project Beta", "Project Gamma"]
+
+
+[[projects]]
+category = "web-apps"
+image = "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80"
+title = "Project Alpha"
+date = "2024"
+description = "A modern web application built for real-time collaboration and project management."
+details = "Project Alpha is a secure, collaborative web application that helps team members assign tasks, share files, and track project status in real-time. Built with React and Python, it features a responsive layout and robust database persistence."
+features = ["Real-time collaborative workspace", "Task priority and assignment tracking", "Optimized PostgreSQL database layout", "Docker-compose dev setup"]
+link = "https://github.com/johndoe/project-alpha"
+skills = ["JavaScript", "Python", "SQL", "Docker", "Git"]
+gallery = [
+  "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80",
+  "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"
+]
+
+[[projects]]
+category = "bots"
+image = "https://images.unsplash.com/photo-1614741118887-7a4ee193a5fa?auto=format&fit=crop&w=800&q=80"
+title = "Project Beta"
+date = "2023"
+description = "An interactive Discord bot offering server management utilities and games."
+details = "Project Beta is a feature-rich Discord bot designed to automate server tasks and entertain users. Built with discord.py, it implements dynamic command handling and is hosted in a Docker container."
+features = ["Automated server moderation commands", "Interactive text games", "Containerized deployment", "Clean custom logging configuration"]
+link = "https://github.com/johndoe/project-beta"
+skills = ["Python", "Docker", "Git"]
+gallery = [
+  "https://gist.githubusercontent.com/s-shivangi/7b54ec766cf446cafeb83882b590174d/raw/nyan-cat.gif",
+  "https://www.w3schools.com/html/movie.mp4"
+]
+
+[[projects]]
+category = "libraries"
+image = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+title = "Project Gamma"
+date = "2023"
+description = "A lightweight Python API wrapper for retrieving stock market data."
+details = "Project Gamma simplifies interactions with financial data APIs by providing a clean, typed Python interface. It includes robust error handling, caching mechanism, and automatic retry policies."
+features = ["Fully typed Python SDK", "Integrated request caching", "Automatic API retry logic", "Extensive test coverage"]
+link = "https://github.com/johndoe/project-gamma"
+skills = ["Python", "Git", "VS Code"]
+gallery = [
+  "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+  "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
+]
+
+
+[[project_filters]]
+key = "all"
+label = "All"
+
+[[project_filters]]
+key = "web-apps"
+label = "Web Apps"
+
+[[project_filters]]
+key = "bots"
+label = "Discord Bots"
+
+[[project_filters]]
+key = "libraries"
+label = "Libraries"
+
+
+[redirects]
+resume = "https://example.com/resume.pdf"

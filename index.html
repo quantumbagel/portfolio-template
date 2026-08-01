@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Doe - Software Engineer</title>
+    <meta name="description" content="John Doe, Software Engineer.">
+    <link rel="icon" type="image/png" href="pfp.jpg">
+    <script>
+        (function() {
+            const storedTheme = localStorage.getItem("theme");
+            const preferredTheme = storedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+            if (preferredTheme === "dark") {
+                document.documentElement.classList.add("dark");
+            } else {
+                document.documentElement.classList.remove("dark");
+            }
+        })();
+
+        // Set scrollRestoration to manual immediately to prevent browser layout snapping/restoration on deep links
+        if (window.location.hash) {
+            if ('scrollRestoration' in history) {
+                history.scrollRestoration = 'manual';
+            }
+        }
+    </script>
+    <script src="tailwind.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'global-bg': 'var(--color-global-bg)',
+                        'global-text': 'var(--color-global-text)',
+                        'link': 'var(--color-link)',
+                        'accent': 'var(--color-accent)',
+                        'accent-2': 'var(--color-accent-2)',
+                        'quote': 'var(--color-quote)',
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="font.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --color-global-bg: oklch(98.48% 0 0);
+            --color-global-text: oklch(26.99% .0096 235.05);
+            --color-link: oklch(55.44% .0431 185.69);
+            --color-accent: oklch(50.2% .27 29);
+            --color-accent-2: oklch(18.15% 0 0);
+            --color-quote: oklch(55.27% .195 19.06);
+        }
+
+        .dark {
+            --color-global-bg: oklch(23.64% .0045 248);
+            --color-global-text: oklch(83.54% 0 264);
+            --color-link: oklch(70.44% .1133 349);
+            --color-accent: oklch(73.5% .22 199);
+            --color-accent-2: oklch(94.66% 0 0);
+            --color-quote: oklch(94.8% .106 136.49);
+        }
+
+        body {
+            background-color: var(--color-global-bg);
+            color: var(--color-global-text);
+        }
+
+        .title {
+            color: var(--color-accent);
+        }
+
+        .filter-btn[aria-pressed="true"] {
+            background-color: var(--color-accent) !important;
+            color: var(--color-global-bg) !important;
+            border-color: var(--color-accent) !important;
+        }
+
+        .filter-btn[aria-pressed="true"]:hover {
+            opacity: 0.9;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--color-accent) !important;
+        }
+
+        /* Smooth transitions when switching themes */
+        html.theme-transitioning,
+        html.theme-transitioning body,
+        html.theme-transitioning *,
+        html.theme-transitioning *::before,
+        html.theme-transitioning *::after {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, text-decoration-color 0.3s ease !important;
+        }
+
+        /* Make copy link buttons visible always on mobile/touch screens (less than md size) */
+        @media (max-width: 767px) {
+            .section-copy-link,
+            .experience-copy-link,
+            .skill-copy-link {
+                display: inline-flex !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-global-bg text-global-text min-h-screen font-mono text-sm font-normal antialiased selection:bg-zinc-700 dark:selection:bg-zinc-300 selection:text-white dark:selection:text-zinc-950 relative overflow-x-hidden">
+    <canvas id="interactive-bg" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+    <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-8 py-12 md:py-20">
+        <header class="mb-16">
+            <div class="flex items-center gap-6 mb-6">
+                <img src="pfp.jpg" alt="John Doe" class="w-16 h-16 rounded-none object-cover">
+                <div>
+                    <h1 class="text-2xl font-bold font-mono tracking-tight text-accent-2">John Doe</h1>
+                    <p id="tagline" class="font-mono text-zinc-500 dark:text-zinc-400 mt-0.5 h-6 overflow-hidden relative">is a Software Engineer</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-5 text-sm font-mono">
+                <a href="https://github.com/johndoe" target="_blank" rel="noopener noreferrer" class="text-zinc-500 hover:text-accent dark:hover:text-accent transition-colors" aria-label="GitHub">
+                    GitHub/<i class="bi bi-github inline-block align-middle pointer-events-none ml-0.5"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/johndoe" target="_blank" rel="noopener noreferrer" class="text-zinc-500 hover:text-accent dark:hover:text-accent transition-colors" aria-label="LinkedIn">
+                    LinkedIn/<i class="bi bi-linkedin inline-block align-middle pointer-events-none ml-0.5"></i>
+                </a>
+                <a href="https://discordapp.com/users/johndoe" target="_blank" rel="noopener noreferrer" class="text-zinc-500 hover:text-accent dark:hover:text-accent transition-colors" aria-label="Discord">
+                    Discord/<i class="bi bi-discord inline-block align-middle pointer-events-none ml-0.5"></i>
+                </a>
+                <a href="resume" target="_blank" rel="noopener noreferrer" class="text-zinc-500 hover:text-accent dark:hover:text-accent transition-colors" aria-label="Resume">
+                    Resume/<i class="bi bi-file-earmark-text inline-block align-middle pointer-events-none ml-0.5"></i>
+                </a>
+                <button id="theme-toggle" class="text-zinc-500 hover:text-accent transition-colors cursor-pointer" aria-label="Toggle Theme">
+                    Theme/<i id="theme-toggle-icon" class="bi bi-moon inline-block align-middle pointer-events-none ml-0.5"></i>
+                </button>
+                <button id="particle-toggle" class="text-zinc-500 hover:text-accent transition-colors cursor-pointer" aria-label="Background: On">
+                    Background/○
+                </button>
+            </div>
+        </header>
+
+        <main class="space-y-20">
+            <section id="about">
+                <h2 class="title group flex items-center gap-2 font-bold font-mono tracking-tight text-xl mb-4">
+                    <span>About</span>
+                    <button class="section-copy-link hidden group-hover:inline-flex items-center text-zinc-400 hover:text-accent dark:hover:text-accent transition-colors" data-section-id="about" title="Copy link to Section">
+                        <i class="bi bi-link-45deg"></i>
+                    </button>
+                </h2>
+                <div class="text-sm text-global-text leading-relaxed">
+                    <p class='mb-4 last:mb-0'>Hello! I'm <strong class='text-gray-800 dark:text-white'>John Doe</strong>, a software engineer passionate about building high-quality, open-source web applications and developer tools.</p><p class='mb-4 last:mb-0'>I have experience in full-stack development, database design, and systems automation. Feel free to explore my projects and get in touch if you'd like to collaborate!</p>
+                </div>
+            </section>
+
+            <section id="experience">
+                <h2 class="title group flex items-center gap-2 font-bold font-mono tracking-tight text-xl mb-6">
+                    <span>Experience</span>
+                    <button class="section-copy-link hidden group-hover:inline-flex items-center text-zinc-400 hover:text-accent dark:hover:text-accent transition-colors" data-section-id="experience" title="Copy link to Section">
+                        <i class="bi bi-link-45deg"></i>
+                    </button>
+                </h2>
+                <div>
+                    <div class="relative pl-8 mb-8 border-l border-zinc-300 dark:border-zinc-700 last:mb-0">
+    <div class="absolute w-2.5 h-2.5 bg-accent -left-[5px] top-1.5"></div>
+    <div class="flex items-center gap-2 group"><h3 class="text-base font-semibold font-mono text-zinc-900 dark:text-zinc-100 cursor-pointer hover:text-accent dark:hover:text-accent transition-colors" onclick="window.location.href='https://example.com'">Senior Software Engineer @ TechCorp</h3><button class="experience-copy-link hidden group-hover:block text-zinc-400 hover:text-accent dark:hover:text-accent transition-colors" data-link="https://example.com" title="Copy link"><i class="bi bi-link-45deg inline-block align-middle"></i></button></div>
+    <div class="text-sm font-mono text-zinc-500 dark:text-zinc-400 mt-1 mb-2 flex items-center"><i class="bi bi-clock mr-1 inline-block align-middle"></i>2024 - Present</div>
+    <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">Lead developer for a cloud-based microservices platform serving millions of active users. Designed scalable REST APIs and optimized database queries.</p>
+</div>
+<div class="relative pl-8 mb-8 border-l border-zinc-300 dark:border-zinc-700 last:mb-0">
+    <div class="absolute w-2.5 h-2.5 bg-accent -left-[5px] top-1.5"></div>
+    <div class="flex items-center gap-2 group"><h3 class="text-base font-semibold font-mono text-zinc-900 dark:text-zinc-100 cursor-pointer hover:text-accent dark:hover:text-accent transition-colors" onclick="window.location.href='https://example.com'">Software Engineer @ StartupInc</h3><button class="experience-copy-link hidden group-hover:block text-zinc-400 hover:text-accent dark:hover:text-accent transition-colors" data-link="https://example.com" title="Copy link"><i class="bi bi-link-45deg inline-block align-middle"></i></button></div>
+    <div class="text-sm font-mono text-zinc-500 dark:text-zinc-400 mt-1 mb-2 flex items-center"><i class="bi bi-clock mr-1 inline-block align-middle"></i>2022 - 2024</div>
+    <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">Developed and maintained full-stack web applications using React, Python, and PostgreSQL. Automated CI/CD pipelines to improve deployment efficiency.</p>
+</div>
+<div class="relative pl-8 mb-8 border-l border-zinc-300 dark:border-zinc-700 last:mb-0">
+    <div class="absolute w-2.5 h-2.5 bg-accent -left-[5px] top-1.5"></div>
+    <div class="flex items-center gap-2 group"><h3 class="text-base font-semibold font-mono text-zinc-900 dark:text-zinc-100 cursor-pointer hover:text-accent dark:hover:text-accent transition-colors" onclick="window.location.href='https://example.com'">BS in Computer Science @ University</h3><button class="experience-copy-link hidden group-hover:block text-zinc-400 hover:text-accent dark:hover:text-accent transition-colors" data-link="https://example.com" title="Copy link"><i class="bi bi-link-45deg inline-block align-middle"></i></button></div>
+    <div class="text-sm font-mono text-zinc-500 dark:text-zinc-400 mt-1 mb-2 flex items-center"><i class="bi bi-clock mr-1 inline-block align-middle"></i>2018 - 2022</div>
+    <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">Graduated with honors. Focused on algorithms, database systems, and software engineering principles.</p>
+</div>
+
+                </div>
+            </section>
+
+            <section id="projects">
+                <h2 class="title group flex items-center gap-2 font-bold font-mono tracking-tight text-xl mb-6">
+                    <span>Projects</span>
+                    <button class="section-copy-link hidden group-hover:inline-flex items-center text-zinc-400 hover:text-accent dark:hover:text-accent transition-colors" data-section-id="projects" title="Copy link to Section">
+                        <i class="bi bi-link-45deg"></i>
+                    </button>
+                </h2>
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div class="flex flex-wrap gap-2" id="project-filters">
+                        <button type="button" aria-pressed="true" class="px-3 py-1 text-sm font-mono rounded-none border border-zinc-300 dark:border-zinc-700 bg-transparent text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 filter-btn transition-colors" data-filter="all">
+    All
+</button>
+<button type="button" aria-pressed="false" class="px-3 py-1 text-sm font-mono rounded-none border border-zinc-300 dark:border-zinc-700 bg-transparent text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 filter-btn transition-colors" data-filter="web-apps">
+    Web Apps
+</button>
+<button type="button" aria-pressed="false" class="px-3 py-1 text-sm font-mono rounded-none border border-zinc-300 dark:border-zinc-700 bg-transparent text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 filter-btn transition-colors" data-filter="bots">
+    Discord Bots
+</button>
+<button type="button" aria-pressed="false" class="px-3 py-1 text-sm font-mono rounded-none border border-zinc-300 dark:border-zinc-700 bg-transparent text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 filter-btn transition-colors" data-filter="libraries">
+    Libraries
+</button>
+
+                    </div>
+                    <div class="relative w-full md:w-64">
+                        <input type="text" id="project-search" placeholder="Search projects..." class="w-full px-3 py-1 text-sm font-mono bg-transparent border border-zinc-300 dark:border-zinc-700 rounded-none focus:outline-none focus:border-accent dark:focus:border-accent transition-colors text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="project-grid">
+                    <div id="project-project-alpha" class="project-card group relative flex flex-col bg-transparent border border-zinc-300 dark:border-zinc-700 rounded-none hover:border-accent dark:hover:border-accent transition-colors overflow-hidden" data-category="web-apps">
+    <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80" alt="Project Alpha" loading="lazy" decoding="async" class="w-full h-48 object-cover border-b border-zinc-300 dark:border-zinc-700">
+    <div class="p-5 flex flex-col flex-grow">
+        <div class="flex items-start justify-between">
+            <h3 class="text-base font-semibold font-mono text-zinc-900 dark:text-zinc-100 mb-1 flex-1">Project Alpha</h3>
+            <button class="copy-link-btn ml-2 text-zinc-400 hover:text-accent dark:hover:text-accent transition-colors flex items-center justify-center" data-project-id="project-project-alpha" title="Copy link to project">
+                <i class="bi bi-link-45deg"></i>
+            </button>
+        </div>
+        <span class="text-xs font-medium font-mono text-zinc-500 dark:text-zinc-400 mb-2 block flex items-center"><i class="bi bi-clock mr-1 inline-block align-middle"></i>2024 • Web Apps</span>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-4 flex-grow leading-relaxed">A modern web application built for real-time collaboration and project management.</p>
+        <div>
+            <div class="flex flex-wrap mt-3"><span class="inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 mr-1.5 mb-1.5">JavaScript</span><span class="inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 mr-1.5 mb-1.5">Python</span><span class="inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 mr-1.5 mb-1.5">SQL</span><span class="inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 mr-1.5 mb-1.5">Docker</span><span class="inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 mr-1.5 mb-1.5">Git</span></div>
+            <a href="https://github.com/johndoe/project-alpha" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-medium font-mono text-zinc-900 dark:text-zinc-100 hover:text-accent dark:hover:text-accent transition-colors mt-3">View Project <span class="ml-1 text-xs">↗</span></a>
+            <button class="project-details-btn text-sm font-mono text-zinc-500 hover:text-accent dark:hover:text-accent transition-colors mt-3 ml-3" data-modal-id="modal-project-project-alpha">More Info →</button>
+        </div>
+    </div>
+</div>
+<div id="project-project-beta" class="project-card group relative flex flex-col bg-transparent border border-zinc-300 dark:border-zinc-700 rounded-none hover:border-accent dark:hover:border-accent transition-colors overflow-hidden" data-category="bots">
+    <img src="https://images.unsplash.com/photo-1614741118887-7a4ee193a5fa?auto=format&fit=crop&w=800&q=80" alt="Project Beta" loading="lazy" decoding="async" class="w-full h-48 object-cover border-b border-zinc-300 dark:border-zinc-700">
+    <div class="p-5 flex flex-col flex-grow">
+        <div class="flex items-start justify-between">
+            <h3 class="text-base font-semibold font-mono text-zinc-900 dark:text-zinc-100 mb-1 flex-1">Project Beta</h3>
+            <button class="copy-link-btn ml-2 text-zinc-400 hover:text-accent dark:hover:text-accent transition-colors flex items-center justify-center" data-project-id="project-project-beta" title="Copy link to project">
+                <i class="bi bi-link-45deg"></i>
+            </button>
+        </div>
+        <span class="text-xs font-medium font-mono text-zinc-500 dark:text-zinc-400 mb-2 block flex items-center"><i class="bi bi-clock mr-1 inline-block align-middle"></i>2023 • Discord Bots</span>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-4 flex-grow leading-relaxed">An interactive Discord bot offering server management utilities and games.</p>
+        <div>
+            <div class="flex flex-wrap mt-3"><span class="inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 mr-1.5 mb-1.5">Python</span><span class="inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 mr-1.5 mb-1.5">Docker</span><span class="inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 mr-1.5 mb-1.5">Git</span></div>
+            <a href="https://github.com/johndoe/project-beta" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-medium font-mono text-zinc-900 dark:text-zinc-100 hover:text-accent dark:hover:text-accent transition-colors mt-3">View Project <span class="ml-1 text-xs">↗</span></a>
+            <button class="project-details-btn text-sm font-mono text-zinc-500 hover:text-accent dark:hover:text-accent transition-colors mt-3 ml-3" data-modal-id="modal-project-project-beta">More Info →</button>
+        </div>
+    </div>
+</div>
+<div id="project-project-gamma" class="project-card group relative flex flex-col bg-transparent border border-zinc-300 dark:border-zinc-700 rounded-none hover:border-accent dark:hover:border-accent transition-colors overflow-hidden" data-category="libraries">
+    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Project Gamma" loading="lazy" decoding="async" class="w-full h-48 object-cover border-b border-zinc-300 dark:border-zinc-700">
+    <div class="p-5 flex flex-col flex-grow">
+        <div class="flex items-start justify-between">
+            <h3 class="text-base font-semibold font-mono text-zinc-900 dark:text-zinc-100 mb-1 flex-1">Project Gamma</h3>
+            <button class="copy-link-btn ml-2 text-zinc-400 hover:text-accent dark:hover:text-accent transition-colors flex items-center justify-center" data-project-id="project-project-gamma" title="Copy link to project">
+                <i class="bi bi-link-45deg"></i>
+            </button>
+        </div>
+        <span class="text-xs font-medium font-mono text-zinc-500 dark:text-zinc-400 mb-2 block flex items-center"><i class="bi bi-clock mr-1 inline-block align-middle"></i>2023 • Libraries</span>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-4 flex-grow leading-relaxed">A lightweight Python API wrapper for retrieving stock market data.</p>
+        <div>
+            <div class="flex flex-wrap mt-3"><span class="inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 mr-1.5 mb-1.5">Python</span><span class="inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 mr-1.5 mb-1.5">Git</span><span class="inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 mr-1.5 mb-1.5">VS Code</span></div>
+            <a href="https://github.com/johndoe/project-gamma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-medium font-mono text-zinc-900 dark:text-zinc-100 hover:text-accent dark:hover:text-accent transition-colors mt-3">View Project <span class="ml-1 text-xs">↗</span></a>
+            <button class="project-details-btn text-sm font-mono text-zinc-500 hover:text-accent dark:hover:text-accent transition-colors mt-3 ml-3" data-modal-id="modal-project-project-gamma">More Info →</button>
+        </div>
+    </div>
+</div>
+
+                    <div id="no-projects-message" class="hidden col-span-full text-center py-12 px-4 border border-dashed border-zinc-300 dark:border-zinc-700 font-mono text-zinc-500 dark:text-zinc-400">
+                        <i class="bi bi-search text-xl mb-2 block text-zinc-400 dark:text-zinc-500"></i>
+                        <span>No projects found matching your criteria.</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="skills">
+                <h2 class="title group flex items-center gap-2 font-bold font-mono tracking-tight text-xl mb-6">
+                    <span>Skills</span>
+                    <button class="section-copy-link hidden group-hover:inline-flex items-center text-zinc-400 hover:text-accent dark:hover:text-accent transition-colors" data-section-id="skills" title="Copy link to Section">
+                        <i class="bi bi-link-45deg"></i>
+                    </button>
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                        <div>
+                        <h3 class="text-base font-semibold font-mono text-accent-2 mb-4">Languages</h3>
+                        <div id="skill-python" class="skill-item group mb-3 rounded-none border border-zinc-300 dark:border-zinc-700 bg-transparent overflow-hidden transition-all">
+    <div class="skill-toggle w-full px-4 py-3 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors text-left cursor-pointer" data-skill-id="python">
+        <div class="flex items-center gap-2 flex-1">
+            <i class="devicon-python-plain text-lg mr-2 inline-block align-middle"></i>
+            <span class="text-sm font-semibold font-mono text-zinc-900 dark:text-zinc-100">Python</span>
+            <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400">over 6 years</span>
+        </div>
+        <div class="flex items-center gap-3">
+            <button class="skill-copy-link hidden group-hover:inline-flex items-center text-zinc-400 hover:text-accent dark:hover:text-accent transition-colors" data-skill-id="python" title="Copy link to skill">
+                <i class="bi bi-link-45deg inline-block align-middle"></i>
+            </button>
+            <i class="bi bi-chevron-down skill-toggle-icon text-zinc-500 dark:text-zinc-400 transition-transform"></i>
+        </div>
+    </div>
+    <div class="skill-content">
+        <div class="overflow-hidden opacity-0 transition-opacity duration-300">
+            <div class="px-4 pb-4 border-t border-zinc-300 dark:border-zinc-700">
+                <div class="text-xs font-mono text-zinc-600 dark:text-zinc-400 font-medium mb-4 pt-2">Expert</div>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-3 mt-2">Experienced in developing REST APIs, automation scripts, and data processing pipelines. Used extensively in web scraping and machine learning projects.</p>
+                <div class="mt-2 flex flex-wrap"><a href="#project-project-alpha" class="project-jump inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 hover:text-accent dark:hover:text-accent hover:border-accent dark:hover:border-accent mr-1.5 mb-1.5 transition-colors">Project Alpha</a><a href="#project-project-gamma" class="project-jump inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 hover:text-accent dark:hover:text-accent hover:border-accent dark:hover:border-accent mr-1.5 mb-1.5 transition-colors">Project Gamma</a></div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="skill-javascript" class="skill-item group mb-3 rounded-none border border-zinc-300 dark:border-zinc-700 bg-transparent overflow-hidden transition-all">
+    <div class="skill-toggle w-full px-4 py-3 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors text-left cursor-pointer" data-skill-id="javascript">
+        <div class="flex items-center gap-2 flex-1">
+            <i class="devicon-javascript-plain text-lg mr-2 inline-block align-middle"></i>
+            <span class="text-sm font-semibold font-mono text-zinc-900 dark:text-zinc-100">JavaScript</span>
+            <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400">over 5 years</span>
+        </div>
+        <div class="flex items-center gap-3">
+            <button class="skill-copy-link hidden group-hover:inline-flex items-center text-zinc-400 hover:text-accent dark:hover:text-accent transition-colors" data-skill-id="javascript" title="Copy link to skill">
+                <i class="bi bi-link-45deg inline-block align-middle"></i>
+            </button>
+            <i class="bi bi-chevron-down skill-toggle-icon text-zinc-500 dark:text-zinc-400 transition-transform"></i>
+        </div>
+    </div>
+    <div class="skill-content">
+        <div class="overflow-hidden opacity-0 transition-opacity duration-300">
+            <div class="px-4 pb-4 border-t border-zinc-300 dark:border-zinc-700">
+                <div class="text-xs font-mono text-zinc-600 dark:text-zinc-400 font-medium mb-4 pt-2">Advanced</div>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-3 mt-2">Proficient in building interactive frontend interfaces and modern web applications with Node.js and React.</p>
+                <div class="mt-2 flex flex-wrap"><a href="#project-project-alpha" class="project-jump inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 hover:text-accent dark:hover:text-accent hover:border-accent dark:hover:border-accent mr-1.5 mb-1.5 transition-colors">Project Alpha</a><a href="#project-project-beta" class="project-jump inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 hover:text-accent dark:hover:text-accent hover:border-accent dark:hover:border-accent mr-1.5 mb-1.5 transition-colors">Project Beta</a></div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="skill-sql" class="skill-item group mb-3 rounded-none border border-zinc-300 dark:border-zinc-700 bg-transparent overflow-hidden transition-all">
+    <div class="skill-toggle w-full px-4 py-3 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors text-left cursor-pointer" data-skill-id="sql">
+        <div class="flex items-center gap-2 flex-1">
+            <i class="bi bi-database text-lg mr-2 inline-block align-middle"></i>
+            <span class="text-sm font-semibold font-mono text-zinc-900 dark:text-zinc-100">SQL</span>
+            <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400">over 5 years</span>
+        </div>
+        <div class="flex items-center gap-3">
+            <button class="skill-copy-link hidden group-hover:inline-flex items-center text-zinc-400 hover:text-accent dark:hover:text-accent transition-colors" data-skill-id="sql" title="Copy link to skill">
+                <i class="bi bi-link-45deg inline-block align-middle"></i>
+            </button>
+            <i class="bi bi-chevron-down skill-toggle-icon text-zinc-500 dark:text-zinc-400 transition-transform"></i>
+        </div>
+    </div>
+    <div class="skill-content">
+        <div class="overflow-hidden opacity-0 transition-opacity duration-300">
+            <div class="px-4 pb-4 border-t border-zinc-300 dark:border-zinc-700">
+                <div class="text-xs font-mono text-zinc-600 dark:text-zinc-400 font-medium mb-4 pt-2">Advanced</div>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-3 mt-2">Strong experience in designing relational schemas, writing optimized queries, and managing PostgreSQL/MySQL instances.</p>
+                <div class="mt-2 flex flex-wrap"><a href="#project-project-alpha" class="project-jump inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 hover:text-accent dark:hover:text-accent hover:border-accent dark:hover:border-accent mr-1.5 mb-1.5 transition-colors">Project Alpha</a></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+                    </div>
+                    <div>
+                        <h3 class="text-base font-semibold font-mono text-accent-2 mb-4">Technologies</h3>
+                        <div id="skill-docker" class="skill-item group mb-3 rounded-none border border-zinc-300 dark:border-zinc-700 bg-transparent overflow-hidden transition-all">
+    <div class="skill-toggle w-full px-4 py-3 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors text-left cursor-pointer" data-skill-id="docker">
+        <div class="flex items-center gap-2 flex-1">
+            <i class="devicon-docker-plain text-lg mr-2 inline-block align-middle"></i>
+            <span class="text-sm font-semibold font-mono text-zinc-900 dark:text-zinc-100">Docker</span>
+            <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400">over 4 years</span>
+        </div>
+        <div class="flex items-center gap-3">
+            <button class="skill-copy-link hidden group-hover:inline-flex items-center text-zinc-400 hover:text-accent dark:hover:text-accent transition-colors" data-skill-id="docker" title="Copy link to skill">
+                <i class="bi bi-link-45deg inline-block align-middle"></i>
+            </button>
+            <i class="bi bi-chevron-down skill-toggle-icon text-zinc-500 dark:text-zinc-400 transition-transform"></i>
+        </div>
+    </div>
+    <div class="skill-content">
+        <div class="overflow-hidden opacity-0 transition-opacity duration-300">
+            <div class="px-4 pb-4 border-t border-zinc-300 dark:border-zinc-700">
+                <div class="text-xs font-mono text-zinc-600 dark:text-zinc-400 font-medium mb-4 pt-2">Expert</div>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-3 mt-2">Skilled in containerizing applications, writing multi-stage Dockerfiles, and orchestrating multi-container systems with Docker Compose.</p>
+                <div class="mt-2 flex flex-wrap"><a href="#project-project-alpha" class="project-jump inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 hover:text-accent dark:hover:text-accent hover:border-accent dark:hover:border-accent mr-1.5 mb-1.5 transition-colors">Project Alpha</a><a href="#project-project-beta" class="project-jump inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 hover:text-accent dark:hover:text-accent hover:border-accent dark:hover:border-accent mr-1.5 mb-1.5 transition-colors">Project Beta</a></div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="skill-git" class="skill-item group mb-3 rounded-none border border-zinc-300 dark:border-zinc-700 bg-transparent overflow-hidden transition-all">
+    <div class="skill-toggle w-full px-4 py-3 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors text-left cursor-pointer" data-skill-id="git">
+        <div class="flex items-center gap-2 flex-1">
+            <i class="devicon-git-plain text-lg mr-2 inline-block align-middle"></i>
+            <span class="text-sm font-semibold font-mono text-zinc-900 dark:text-zinc-100">Git</span>
+            <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400">over 6 years</span>
+        </div>
+        <div class="flex items-center gap-3">
+            <button class="skill-copy-link hidden group-hover:inline-flex items-center text-zinc-400 hover:text-accent dark:hover:text-accent transition-colors" data-skill-id="git" title="Copy link to skill">
+                <i class="bi bi-link-45deg inline-block align-middle"></i>
+            </button>
+            <i class="bi bi-chevron-down skill-toggle-icon text-zinc-500 dark:text-zinc-400 transition-transform"></i>
+        </div>
+    </div>
+    <div class="skill-content">
+        <div class="overflow-hidden opacity-0 transition-opacity duration-300">
+            <div class="px-4 pb-4 border-t border-zinc-300 dark:border-zinc-700">
+                <div class="text-xs font-mono text-zinc-600 dark:text-zinc-400 font-medium mb-4 pt-2">Advanced</div>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-3 mt-2">Experienced in version control workflows, branching strategies, and configuring CI/CD automation in GitHub Actions.</p>
+                <div class="mt-2 flex flex-wrap"><a href="#project-project-alpha" class="project-jump inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 hover:text-accent dark:hover:text-accent hover:border-accent dark:hover:border-accent mr-1.5 mb-1.5 transition-colors">Project Alpha</a><a href="#project-project-beta" class="project-jump inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 hover:text-accent dark:hover:text-accent hover:border-accent dark:hover:border-accent mr-1.5 mb-1.5 transition-colors">Project Beta</a><a href="#project-project-gamma" class="project-jump inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 hover:text-accent dark:hover:text-accent hover:border-accent dark:hover:border-accent mr-1.5 mb-1.5 transition-colors">Project Gamma</a></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+                    </div>
+                    <div>
+                        <h3 class="text-base font-semibold font-mono text-accent-2 mb-4">Tools</h3>
+                        <div id="skill-vs-code" class="skill-item group mb-3 rounded-none border border-zinc-300 dark:border-zinc-700 bg-transparent overflow-hidden transition-all">
+    <div class="skill-toggle w-full px-4 py-3 flex items-center justify-between hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors text-left cursor-pointer" data-skill-id="vs-code">
+        <div class="flex items-center gap-2 flex-1">
+            <i class="devicon-vscode-plain text-lg mr-2 inline-block align-middle"></i>
+            <span class="text-sm font-semibold font-mono text-zinc-900 dark:text-zinc-100">VS Code</span>
+            <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400">over 6 years</span>
+        </div>
+        <div class="flex items-center gap-3">
+            <button class="skill-copy-link hidden group-hover:inline-flex items-center text-zinc-400 hover:text-accent dark:hover:text-accent transition-colors" data-skill-id="vs-code" title="Copy link to skill">
+                <i class="bi bi-link-45deg inline-block align-middle"></i>
+            </button>
+            <i class="bi bi-chevron-down skill-toggle-icon text-zinc-500 dark:text-zinc-400 transition-transform"></i>
+        </div>
+    </div>
+    <div class="skill-content">
+        <div class="overflow-hidden opacity-0 transition-opacity duration-300">
+            <div class="px-4 pb-4 border-t border-zinc-300 dark:border-zinc-700">
+                <div class="text-xs font-mono text-zinc-600 dark:text-zinc-400 font-medium mb-4 pt-2">Expert</div>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-3 mt-2">Primary IDE for daily development, configured with custom linting, debugging, and productivity extensions.</p>
+                <div class="mt-2 flex flex-wrap"><a href="#project-project-alpha" class="project-jump inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 hover:text-accent dark:hover:text-accent hover:border-accent dark:hover:border-accent mr-1.5 mb-1.5 transition-colors">Project Alpha</a><a href="#project-project-beta" class="project-jump inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 hover:text-accent dark:hover:text-accent hover:border-accent dark:hover:border-accent mr-1.5 mb-1.5 transition-colors">Project Beta</a><a href="#project-project-gamma" class="project-jump inline-flex items-center px-2 py-0.5 rounded-none border border-zinc-300 dark:border-zinc-700 text-xs font-medium font-mono bg-transparent text-zinc-600 dark:text-zinc-400 hover:text-accent dark:hover:text-accent hover:border-accent dark:hover:border-accent mr-1.5 mb-1.5 transition-colors">Project Gamma</a></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact">
+                <h2 class="title group flex items-center gap-2 font-bold font-mono tracking-tight text-xl mb-6">
+                    <span>Contact</span>
+                    <button class="section-copy-link hidden group-hover:inline-flex items-center text-zinc-400 hover:text-accent dark:hover:text-accent transition-colors" data-section-id="contact" title="Copy link to Section">
+                        <i class="bi bi-link-45deg"></i>
+                    </button>
+                </h2>
+                <div class="bg-transparent p-6 rounded-none border border-zinc-300 dark:border-zinc-700">
+                    <form id="contact-form" action="https://formspree.io/f/your_form_id" method="POST" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name" class="block text-sm font-medium font-mono text-zinc-500 dark:text-zinc-400 mb-1">Name</label>
+                                <input type="text" id="name" name="name" required class="w-full px-4 py-2 bg-transparent border border-zinc-300 dark:border-zinc-700 rounded-none focus:outline-none focus:border-accent dark:focus:border-accent transition-colors text-zinc-900 dark:text-zinc-100">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium font-mono text-zinc-500 dark:text-zinc-400 mb-1">Email</label>
+                                <input type="email" id="email" name="email" required class="w-full px-4 py-2 bg-transparent border border-zinc-300 dark:border-zinc-700 rounded-none focus:outline-none focus:border-accent dark:focus:border-accent transition-colors text-zinc-900 dark:text-zinc-100">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium font-mono text-zinc-500 dark:text-zinc-400 mb-1">Message</label>
+                            <textarea id="message" name="message" rows="4" required class="w-full px-4 py-2 bg-transparent border border-zinc-300 dark:border-zinc-700 rounded-none focus:outline-none focus:border-accent dark:focus:border-accent transition-colors text-zinc-900 dark:text-zinc-100 resize-none"></textarea>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                            <button id="contact-submit-btn" type="submit" class="inline-flex items-center px-6 py-2.5 bg-transparent border border-accent text-accent font-medium font-mono rounded-none hover:bg-accent hover:text-global-bg transition-colors focus:outline-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                                <span id="contact-submit-text">Send Message</span>
+                                <i id="contact-submit-icon" class="bi bi-send ml-2"></i>
+                            </button>
+                            <div id="contact-status" class="hidden text-sm font-mono transition-opacity duration-300 flex items-center gap-2"></div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <footer id="footer-easter-egg" class="mt-20 pt-8 border-t border-zinc-300 dark:border-zinc-700 text-center text-sm font-mono text-zinc-500 dark:text-zinc-400 cursor-pointer hover:text-accent transition-colors select-none">
+            <p>Made with <3 by @johndoe.</p>
+        </footer>
+    </div>
+
+    <div id="modal-project-project-alpha" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-global-bg border border-zinc-300 dark:border-zinc-700 rounded-none w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+        <div class="p-6">
+            <div class="flex items-start justify-between mb-4">
+                <h2 class="text-2xl font-bold font-mono text-zinc-900 dark:text-zinc-100">Project Alpha</h2>
+                <button class="modal-close-btn text-zinc-500 hover:text-accent dark:hover:text-accent" data-modal-id="modal-project-project-alpha">✕</button>
+            </div>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">Project Alpha is a secure, collaborative web application that helps team members assign tasks, share files, and track project status in real-time. Built with React and Python, it features a responsive layout and robust database persistence.</p>
+            <div class="mt-4"><h4 class="font-semibold font-mono text-zinc-900 dark:text-zinc-100 mb-2">Media</h4><div class="relative group/carousel w-full overflow-hidden border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 media-carousel" data-carousel-id="carousel-modal-project-project-alpha"><div class="carousel-slides flex transition-transform duration-300 ease-out" style="transform: translateX(0%);"><div class="carousel-slide min-w-full h-64 sm:h-96 flex items-center justify-center flex-shrink-0"><img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80" alt="Gallery item 1" loading="lazy" decoding="async" class="w-full h-full object-contain bg-black"></div><div class="carousel-slide min-w-full h-64 sm:h-96 flex items-center justify-center flex-shrink-0"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Gallery item 2" loading="lazy" decoding="async" class="w-full h-full object-contain bg-black"></div></div><button class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/70 text-white font-semibold rounded-none p-2 border border-white/20 z-10 transition-all opacity-100 md:opacity-0 md:group-hover/carousel:opacity-100 md:focus:opacity-100 flex items-center justify-center" aria-label="Previous slide"><i class="bi bi-chevron-left"></i></button><button class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/70 text-white font-semibold rounded-none p-2 border border-white/20 z-10 transition-all opacity-100 md:opacity-0 md:group-hover/carousel:opacity-100 md:focus:opacity-100 flex items-center justify-center" aria-label="Next slide"><i class="bi bi-chevron-right"></i></button><div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10"><button class="carousel-dot h-1 w-6 transition-colors bg-accent" data-slide-to="0" aria-label="Go to slide 1"></button><button class="carousel-dot h-1 w-6 transition-colors bg-white/40 hover:bg-white/70" data-slide-to="1" aria-label="Go to slide 2"></button></div></div></div>
+            <div class="mt-4"><h4 class="font-semibold font-mono text-zinc-900 dark:text-zinc-100 mb-2">Features</h4><ul class="space-y-1"><li class="text-sm font-mono text-zinc-600 dark:text-zinc-400 flex items-start"><span class="mr-3">•</span><span>Real-time collaborative workspace</span></li><li class="text-sm font-mono text-zinc-600 dark:text-zinc-400 flex items-start"><span class="mr-3">•</span><span>Task priority and assignment tracking</span></li><li class="text-sm font-mono text-zinc-600 dark:text-zinc-400 flex items-start"><span class="mr-3">•</span><span>Optimized PostgreSQL database layout</span></li><li class="text-sm font-mono text-zinc-600 dark:text-zinc-400 flex items-start"><span class="mr-3">•</span><span>Docker-compose dev setup</span></li></ul></div>
+            <div class="mt-6 flex gap-3">
+                <a href="https://github.com/johndoe/project-alpha" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-transparent border border-accent text-accent font-medium font-mono rounded-none hover:bg-accent hover:text-global-bg transition-colors">View on GitHub <span class="ml-2">↗</span></a>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="modal-project-project-beta" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-global-bg border border-zinc-300 dark:border-zinc-700 rounded-none w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+        <div class="p-6">
+            <div class="flex items-start justify-between mb-4">
+                <h2 class="text-2xl font-bold font-mono text-zinc-900 dark:text-zinc-100">Project Beta</h2>
+                <button class="modal-close-btn text-zinc-500 hover:text-accent dark:hover:text-accent" data-modal-id="modal-project-project-beta">✕</button>
+            </div>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">Project Beta is a feature-rich Discord bot designed to automate server tasks and entertain users. Built with discord.py, it implements dynamic command handling and is hosted in a Docker container.</p>
+            <div class="mt-4"><h4 class="font-semibold font-mono text-zinc-900 dark:text-zinc-100 mb-2">Media</h4><div class="relative group/carousel w-full overflow-hidden border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 media-carousel" data-carousel-id="carousel-modal-project-project-beta"><div class="carousel-slides flex transition-transform duration-300 ease-out" style="transform: translateX(0%);"><div class="carousel-slide min-w-full h-64 sm:h-96 flex items-center justify-center flex-shrink-0"><img src="https://gist.githubusercontent.com/s-shivangi/7b54ec766cf446cafeb83882b590174d/raw/nyan-cat.gif" alt="Gallery item 1" loading="lazy" decoding="async" class="w-full h-full object-contain bg-black"></div><div class="carousel-slide min-w-full h-64 sm:h-96 flex items-center justify-center flex-shrink-0"><video src="https://www.w3schools.com/html/movie.mp4" controls playsinline class="w-full h-full object-contain bg-black" preload="metadata"></video></div></div><button class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/70 text-white font-semibold rounded-none p-2 border border-white/20 z-10 transition-all opacity-100 md:opacity-0 md:group-hover/carousel:opacity-100 md:focus:opacity-100 flex items-center justify-center" aria-label="Previous slide"><i class="bi bi-chevron-left"></i></button><button class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/70 text-white font-semibold rounded-none p-2 border border-white/20 z-10 transition-all opacity-100 md:opacity-0 md:group-hover/carousel:opacity-100 md:focus:opacity-100 flex items-center justify-center" aria-label="Next slide"><i class="bi bi-chevron-right"></i></button><div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10"><button class="carousel-dot h-1 w-6 transition-colors bg-accent" data-slide-to="0" aria-label="Go to slide 1"></button><button class="carousel-dot h-1 w-6 transition-colors bg-white/40 hover:bg-white/70" data-slide-to="1" aria-label="Go to slide 2"></button></div></div></div>
+            <div class="mt-4"><h4 class="font-semibold font-mono text-zinc-900 dark:text-zinc-100 mb-2">Features</h4><ul class="space-y-1"><li class="text-sm font-mono text-zinc-600 dark:text-zinc-400 flex items-start"><span class="mr-3">•</span><span>Automated server moderation commands</span></li><li class="text-sm font-mono text-zinc-600 dark:text-zinc-400 flex items-start"><span class="mr-3">•</span><span>Interactive text games</span></li><li class="text-sm font-mono text-zinc-600 dark:text-zinc-400 flex items-start"><span class="mr-3">•</span><span>Containerized deployment</span></li><li class="text-sm font-mono text-zinc-600 dark:text-zinc-400 flex items-start"><span class="mr-3">•</span><span>Clean custom logging configuration</span></li></ul></div>
+            <div class="mt-6 flex gap-3">
+                <a href="https://github.com/johndoe/project-beta" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-transparent border border-accent text-accent font-medium font-mono rounded-none hover:bg-accent hover:text-global-bg transition-colors">View on GitHub <span class="ml-2">↗</span></a>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="modal-project-project-gamma" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-global-bg border border-zinc-300 dark:border-zinc-700 rounded-none w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+        <div class="p-6">
+            <div class="flex items-start justify-between mb-4">
+                <h2 class="text-2xl font-bold font-mono text-zinc-900 dark:text-zinc-100">Project Gamma</h2>
+                <button class="modal-close-btn text-zinc-500 hover:text-accent dark:hover:text-accent" data-modal-id="modal-project-project-gamma">✕</button>
+            </div>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">Project Gamma simplifies interactions with financial data APIs by providing a clean, typed Python interface. It includes robust error handling, caching mechanism, and automatic retry policies.</p>
+            <div class="mt-4"><h4 class="font-semibold font-mono text-zinc-900 dark:text-zinc-100 mb-2">Media</h4><div class="relative group/carousel w-full overflow-hidden border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 media-carousel" data-carousel-id="carousel-modal-project-project-gamma"><div class="carousel-slides flex transition-transform duration-300 ease-out" style="transform: translateX(0%);"><div class="carousel-slide min-w-full h-64 sm:h-96 flex items-center justify-center flex-shrink-0"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Gallery item 1" loading="lazy" decoding="async" class="w-full h-full object-contain bg-black"></div><div class="carousel-slide min-w-full h-64 sm:h-96 flex items-center justify-center flex-shrink-0"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Gallery item 2" loading="lazy" decoding="async" class="w-full h-full object-contain bg-black"></div></div><button class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/70 text-white font-semibold rounded-none p-2 border border-white/20 z-10 transition-all opacity-100 md:opacity-0 md:group-hover/carousel:opacity-100 md:focus:opacity-100 flex items-center justify-center" aria-label="Previous slide"><i class="bi bi-chevron-left"></i></button><button class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/70 text-white font-semibold rounded-none p-2 border border-white/20 z-10 transition-all opacity-100 md:opacity-0 md:group-hover/carousel:opacity-100 md:focus:opacity-100 flex items-center justify-center" aria-label="Next slide"><i class="bi bi-chevron-right"></i></button><div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10"><button class="carousel-dot h-1 w-6 transition-colors bg-accent" data-slide-to="0" aria-label="Go to slide 1"></button><button class="carousel-dot h-1 w-6 transition-colors bg-white/40 hover:bg-white/70" data-slide-to="1" aria-label="Go to slide 2"></button></div></div></div>
+            <div class="mt-4"><h4 class="font-semibold font-mono text-zinc-900 dark:text-zinc-100 mb-2">Features</h4><ul class="space-y-1"><li class="text-sm font-mono text-zinc-600 dark:text-zinc-400 flex items-start"><span class="mr-3">•</span><span>Fully typed Python SDK</span></li><li class="text-sm font-mono text-zinc-600 dark:text-zinc-400 flex items-start"><span class="mr-3">•</span><span>Integrated request caching</span></li><li class="text-sm font-mono text-zinc-600 dark:text-zinc-400 flex items-start"><span class="mr-3">•</span><span>Automatic API retry logic</span></li><li class="text-sm font-mono text-zinc-600 dark:text-zinc-400 flex items-start"><span class="mr-3">•</span><span>Extensive test coverage</span></li></ul></div>
+            <div class="mt-6 flex gap-3">
+                <a href="https://github.com/johndoe/project-gamma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 bg-transparent border border-accent text-accent font-medium font-mono rounded-none hover:bg-accent hover:text-global-bg transition-colors">View on GitHub <span class="ml-2">↗</span></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <script src="particles.js"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        let updateCanvasDimensions = () => {};
+        const taglines = ["is a Software Engineer", "builds open-source tools", "is a coffee lover \u2615", "enjoys learning new technologies", "loves solving complex problems"];
+        const taglineEl = document.getElementById("tagline");
+        let currentIndex = 0;
+
+        const cycleTagline = () => {
+            if (!taglineEl || taglines.length === 0) {
+                return;
+            }
+
+            currentIndex = (currentIndex + 1) % taglines.length;
+            const nextTagline = taglines[currentIndex];
+            taglineEl.style.opacity = "0";
+            taglineEl.style.transform = "translateY(1.5rem)";
+            taglineEl.style.transition = "opacity 0.3s ease, transform 0.3s ease";
+
+            setTimeout(() => {
+                taglineEl.textContent = nextTagline;
+                taglineEl.style.opacity = "1";
+                taglineEl.style.transform = "translateY(0)";
+            }, 150);
+        };
+
+        setInterval(cycleTagline, 4000);
+
+        const contactForm = document.getElementById("contact-form");
+        if (contactForm) {
+            const submitBtn = document.getElementById("contact-submit-btn");
+            const submitText = document.getElementById("contact-submit-text");
+            const submitIcon = document.getElementById("contact-submit-icon");
+            const statusEl = document.getElementById("contact-status");
+
+            contactForm.addEventListener("submit", async (event) => {
+                event.preventDefault();
+                
+                // Set loading state
+                submitBtn.disabled = true;
+                const originalText = submitText.textContent;
+                submitText.textContent = "Sending...";
+                submitIcon.className = "bi bi-arrow-repeat ml-2 animate-spin";
+                
+                // Reset status element
+                statusEl.classList.add("hidden");
+                statusEl.classList.remove("text-emerald-600", "dark:text-emerald-400", "text-red-600", "dark:text-red-400");
+                statusEl.innerHTML = "";
+
+                const formData = new FormData(contactForm);
+
+                try {
+                    const response = await fetch(contactForm.action, {
+                        method: contactForm.method,
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    if (response.ok) {
+                        statusEl.className = "text-emerald-600 dark:text-emerald-400 text-sm font-mono flex items-center gap-2";
+                        statusEl.innerHTML = '<i class="bi bi-check-circle-fill"></i> Message sent successfully!';
+                        contactForm.reset();
+                    } else {
+                        const data = await response.json();
+                        let errorMessage = "Oops! There was a problem sending your message.";
+                        if (data && data.errors) {
+                            errorMessage = data.errors.map(err => err.message).join(", ");
+                        }
+                        statusEl.className = "text-red-600 dark:text-red-400 text-sm font-mono flex items-center gap-2";
+                        statusEl.innerHTML = `<i class="bi bi-exclamation-triangle-fill"></i> ${errorMessage}`;
+                    }
+                } catch (error) {
+                    statusEl.className = "text-red-600 dark:text-red-400 text-sm font-mono flex items-center gap-2";
+                    statusEl.innerHTML = '<i class="bi bi-exclamation-triangle-fill"></i> Connection error. Please try again.';
+                } finally {
+                    // Reset button state
+                    submitBtn.disabled = false;
+                    submitText.textContent = originalText;
+                    submitIcon.className = "bi bi-send ml-2";
+                    
+                    // Show status
+                    statusEl.classList.remove("hidden");
+                }
+            });
+        }
+
+        const skillToggles = document.querySelectorAll(".skill-toggle");
+        let openSkill = null;
+        skillToggles.forEach((toggle) => {
+            const skillItem = toggle.closest(".skill-item");
+            const skillContent = skillItem.querySelector(".skill-content");
+            const toggleIcon = toggle.querySelector(".skill-toggle-icon");
+
+            toggle.addEventListener("click", (e) => {
+                // If they clicked the copy link button inside, don't toggle the skill item
+                if (e.target.closest(".skill-copy-link")) {
+                    return;
+                }
+
+                if (openSkill && openSkill !== skillItem) {
+                    const prevContent = openSkill.querySelector(".skill-content");
+                    const prevIcon = openSkill.querySelector(".skill-toggle-icon");
+                    prevContent.classList.remove("open");
+                    prevIcon.style.transform = "rotate(0deg)";
+                }
+
+                if (!skillContent.classList.contains("open")) {
+                    skillContent.classList.add("open");
+                    toggleIcon.style.transform = "rotate(180deg)";
+                    openSkill = skillItem;
+                } else {
+                    skillContent.classList.remove("open");
+                    toggleIcon.style.transform = "rotate(0deg)";
+                    openSkill = null;
+                }
+            });
+
+            skillContent.addEventListener("transitionend", (e) => {
+                if (e.propertyName === "grid-template-rows") {
+                    updateCanvasDimensions();
+                }
+            });
+        });
+
+        const projectFilters = document.getElementById("project-filters");
+        const filterBtns = projectFilters ? Array.from(projectFilters.querySelectorAll(".filter-btn")) : [];
+        const projectCards = document.querySelectorAll(".project-card");
+        const projectJumpLinks = document.querySelectorAll(".project-jump");
+        const allFilterBtn = projectFilters ? projectFilters.querySelector('.filter-btn[data-filter="all"]') : null;
+        const projectSearch = document.getElementById("project-search");
+        const noProjectsMessage = document.getElementById("no-projects-message");
+
+        let activeCategory = "all";
+        let searchQuery = "";
+
+        const applyFilterAndSearch = () => {
+            let visibleCount = 0;
+            projectCards.forEach((card) => {
+                const matchesCategory = activeCategory === "all" || card.getAttribute("data-category") === activeCategory;
+                const matchesSearch = !searchQuery || card.textContent.toLowerCase().includes(searchQuery);
+                const isVisible = matchesCategory && matchesSearch;
+                card.classList.toggle("hidden", !isVisible);
+                if (isVisible) {
+                    visibleCount++;
+                }
+            });
+            if (noProjectsMessage) {
+                noProjectsMessage.classList.toggle("hidden", visibleCount > 0);
+            }
+            updateCanvasDimensions();
+        };
+
+        const setActiveFilter = (filterValue) => {
+            filterBtns.forEach((btn) => {
+                const isActive = btn.getAttribute("data-filter") === filterValue;
+                btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+            });
+        };
+
+        const selectFilter = (filterValue) => {
+            activeCategory = filterValue;
+            setActiveFilter(filterValue);
+            applyFilterAndSearch();
+        };
+
+        if (projectFilters) {
+            projectFilters.addEventListener("click", (event) => {
+                const filterBtn = event.target.closest(".filter-btn");
+                if (!filterBtn) {
+                    return;
+                }
+
+                selectFilter(filterBtn.getAttribute("data-filter") || "all");
+            });
+        }
+
+        if (projectSearch) {
+            projectSearch.addEventListener("input", (event) => {
+                searchQuery = event.target.value.toLowerCase().trim();
+                applyFilterAndSearch();
+            });
+        }
+
+        projectJumpLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+                if (allFilterBtn) {
+                    selectFilter(allFilterBtn.getAttribute("data-filter") || "all");
+                }
+            });
+        });
+
+        if (filterBtns.length > 0) {
+            const initialFilter =
+                filterBtns.find((btn) => btn.getAttribute("aria-pressed") === "true")?.getAttribute("data-filter")
+                || allFilterBtn?.getAttribute("data-filter")
+                || filterBtns[0].getAttribute("data-filter")
+                || "all";
+            selectFilter(initialFilter);
+        }
+
+        // Media Carousel Logic
+        const initMediaCarousels = () => {
+            const carousels = document.querySelectorAll(".media-carousel");
+            carousels.forEach((carousel) => {
+                const slidesContainer = carousel.querySelector(".carousel-slides");
+                const prevBtn = carousel.querySelector(".carousel-prev");
+                const nextBtn = carousel.querySelector(".carousel-next");
+                const dots = carousel.querySelectorAll(".carousel-dot");
+                
+                if (!slidesContainer) return;
+                
+                const totalSlides = slidesContainer.children.length;
+                let currentIndex = 0;
+                
+                const goToSlide = (index) => {
+                    if (index < 0) {
+                        currentIndex = totalSlides - 1;
+                    } else if (index >= totalSlides) {
+                        currentIndex = 0;
+                    } else {
+                        currentIndex = index;
+                    }
+                    
+                    slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+                    
+                    // Update dots
+                    dots.forEach((dot, idx) => {
+                        if (idx === currentIndex) {
+                            dot.classList.add("bg-accent");
+                            dot.classList.remove("bg-white/40", "hover:bg-white/70");
+                        } else {
+                            dot.classList.remove("bg-accent");
+                            dot.classList.add("bg-white/40", "hover:bg-white/70");
+                        }
+                    });
+                    
+                    // Pause videos on inactive slides
+                    Array.from(slidesContainer.children).forEach((slide, idx) => {
+                        const video = slide.querySelector("video");
+                        if (video && idx !== currentIndex) {
+                            video.pause();
+                        }
+                    });
+                };
+                
+                // Attach function to the element so we can invoke it on modal actions
+                carousel.goToSlide = goToSlide;
+                
+                if (prevBtn) {
+                    prevBtn.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        goToSlide(currentIndex - 1);
+                    });
+                }
+                
+                if (nextBtn) {
+                    nextBtn.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        goToSlide(currentIndex + 1);
+                    });
+                }
+                
+                dots.forEach((dot) => {
+                    dot.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        const slideIndex = parseInt(dot.getAttribute("data-slide-to"), 10);
+                        if (!isNaN(slideIndex)) {
+                            goToSlide(slideIndex);
+                        }
+                    });
+                });
+                
+                // Swipe Support for Touch Screens
+                let touchStartX = 0;
+                let touchEndX = 0;
+                
+                carousel.addEventListener("touchstart", (e) => {
+                    touchStartX = e.changedTouches[0].screenX;
+                }, { passive: true });
+                
+                carousel.addEventListener("touchend", (e) => {
+                    touchEndX = e.changedTouches[0].screenX;
+                    const swipeThreshold = 50;
+                    if (touchEndX < touchStartX - swipeThreshold) {
+                        goToSlide(currentIndex + 1);
+                    } else if (touchEndX > touchStartX + swipeThreshold) {
+                        goToSlide(currentIndex - 1);
+                    }
+                }, { passive: true });
+            });
+        };
+        
+        initMediaCarousels();
+
+        const detailsBtns = document.querySelectorAll(".project-details-btn");
+        const closeBtns = document.querySelectorAll(".modal-close-btn");
+
+        const pauseModalVideos = (modal) => {
+            if (modal) {
+                modal.querySelectorAll("video").forEach((v) => v.pause());
+            }
+        };
+
+        const resetCarousel = (modal) => {
+            if (modal) {
+                const carousel = modal.querySelector(".media-carousel");
+                if (carousel && typeof carousel.goToSlide === "function") {
+                    carousel.goToSlide(0);
+                }
+            }
+        };
+
+        detailsBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const modalId = btn.getAttribute("data-modal-id");
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.classList.remove("hidden");
+                    modal.style.display = "flex";
+                    resetCarousel(modal);
+                }
+            });
+        });
+
+        closeBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const modalId = btn.getAttribute("data-modal-id");
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.classList.add("hidden");
+                    modal.style.display = "none";
+                    pauseModalVideos(modal);
+                }
+            });
+        });
+
+        document.querySelectorAll('[id^="modal-"]').forEach((modal) => {
+            modal.addEventListener("click", (event) => {
+                if (event.target === modal) {
+                    modal.classList.add("hidden");
+                    modal.style.display = "none";
+                    pauseModalVideos(modal);
+                }
+            });
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                document.querySelectorAll('[id^="modal-"]').forEach((modal) => {
+                    modal.classList.add("hidden");
+                    modal.style.display = "none";
+                    pauseModalVideos(modal);
+                });
+            }
+        });
+
+        const copyLinkBtns = document.querySelectorAll(".copy-link-btn");
+        copyLinkBtns.forEach((btn) => {
+            btn.addEventListener("click", (event) => {
+                event.preventDefault();
+                const projectId = btn.getAttribute("data-project-id");
+                const url = `${window.location.origin}${window.location.pathname}#${projectId}`;
+                navigator.clipboard.writeText(url).then(() => {
+                    const originalIcon = btn.innerHTML;
+                    btn.innerHTML = '<i class="bi bi-check text-lg"></i>';
+                    setTimeout(() => {
+                        btn.innerHTML = originalIcon;
+                    }, 2000);
+                });
+            });
+        });
+
+        const experienceCopyLinkBtns = document.querySelectorAll(".experience-copy-link");
+        experienceCopyLinkBtns.forEach((btn) => {
+            btn.addEventListener("click", (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                const link = btn.getAttribute("data-link");
+                navigator.clipboard.writeText(link).then(() => {
+                    const originalIcon = btn.innerHTML;
+                    btn.innerHTML = '<i class="bi bi-check text-sm"></i>';
+                    setTimeout(() => {
+                        btn.innerHTML = originalIcon;
+                    }, 2000);
+                });
+            });
+        });
+
+        const skillCopyLinkBtns = document.querySelectorAll(".skill-copy-link");
+        skillCopyLinkBtns.forEach((btn) => {
+            btn.addEventListener("click", (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                const skillId = btn.getAttribute("data-skill-id");
+                const url = `${window.location.origin}${window.location.pathname}#skill-${skillId}`;
+                navigator.clipboard.writeText(url).then(() => {
+                    const originalIcon = btn.innerHTML;
+                    btn.innerHTML = '<i class="bi bi-check text-sm"></i>';
+                    setTimeout(() => {
+                        btn.innerHTML = originalIcon;
+                    }, 2000);
+                });
+            });
+        });
+
+        const sectionCopyLinkBtns = document.querySelectorAll(".section-copy-link");
+        sectionCopyLinkBtns.forEach((btn) => {
+            btn.addEventListener("click", (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                const sectionId = btn.getAttribute("data-section-id");
+                const url = `${window.location.origin}${window.location.pathname}#${sectionId}`;
+                navigator.clipboard.writeText(url).then(() => {
+                    const originalIcon = btn.innerHTML;
+                    btn.innerHTML = '<i class="bi bi-check text-sm"></i>';
+                    setTimeout(() => {
+                        btn.innerHTML = originalIcon;
+                    }, 2000);
+                });
+            });
+        });
+
+        const highlightProject = (projectId, immediate = false) => {
+            const targetCard = document.getElementById(projectId);
+            if (targetCard) {
+                // If the target project is hidden by active filters, reset filter and search to show it
+                if (targetCard.classList.contains("hidden")) {
+                    if (projectSearch) {
+                        projectSearch.value = "";
+                        searchQuery = "";
+                    }
+                    if (allFilterBtn) {
+                        selectFilter("all");
+                    }
+                }
+
+                projectCards.forEach((card) => {
+                    card.classList.remove("ring-2", "ring-accent");
+                });
+
+                if (immediate) {
+                    targetCard.scrollIntoView({ block: "center" });
+                    targetCard.classList.add("ring-2", "ring-accent");
+                    setTimeout(() => {
+                        targetCard.classList.remove("ring-2", "ring-accent");
+                    }, 3000);
+                } else {
+                    // Let layout settle, then scroll smoothly and add highlight ring
+                    requestAnimationFrame(() => {
+                        targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+                        targetCard.classList.add("ring-2", "ring-accent");
+                        setTimeout(() => {
+                            targetCard.classList.remove("ring-2", "ring-accent");
+                        }, 3000);
+                    });
+                }
+            }
+        };
+
+        const highlightAndOpenSkill = (skillId, immediate = false) => {
+            const skillItem = document.getElementById(skillId);
+            if (skillItem) {
+                const skillContent = skillItem.querySelector(".skill-content");
+                const toggleIcon = skillItem.querySelector(".skill-toggle-icon");
+
+                // Close any currently open skill if different
+                if (openSkill && openSkill !== skillItem) {
+                    const prevContent = openSkill.querySelector(".skill-content");
+                    const prevIcon = openSkill.querySelector(".skill-toggle-icon");
+                    prevContent.classList.remove("open");
+                    if (prevIcon) prevIcon.style.transform = "rotate(0deg)";
+                }
+
+                // Open this skill
+                if (skillContent && !skillContent.classList.contains("open")) {
+                    skillContent.classList.add("open");
+                    if (toggleIcon) {
+                        toggleIcon.style.transform = "rotate(180deg)";
+                    }
+                    openSkill = skillItem;
+                }
+
+                // Highlight border temporarily
+                skillItem.classList.add("ring-2", "ring-accent");
+                setTimeout(() => {
+                    skillItem.classList.remove("ring-2", "ring-accent");
+                }, 3000);
+
+                if (immediate) {
+                    skillItem.scrollIntoView({ block: "center" });
+                } else {
+                    // Scroll smoothly to the skill item
+                    requestAnimationFrame(() => {
+                        skillItem.scrollIntoView({ behavior: "smooth", block: "center" });
+                    });
+                }
+            }
+        };
+
+        const handleHashRouting = (hashString, immediate = false) => {
+            if (!hashString) return;
+            const cleanHash = hashString.substring(1);
+            if (cleanHash.startsWith("skill-")) {
+                highlightAndOpenSkill(cleanHash, immediate);
+            } else if (cleanHash.startsWith("project-")) {
+                highlightProject(cleanHash, immediate);
+            } else {
+                const el = document.getElementById(cleanHash);
+                if (el) {
+                    if (immediate) {
+                        el.scrollIntoView({ block: "center" });
+                    } else {
+                        el.scrollIntoView({ behavior: "smooth", block: "center" });
+                    }
+                }
+            }
+        };
+
+        // Handle initial hash routing on page load (instant placement, no layout lag/double scroll)
+        if (window.location.hash) {
+            if ('scrollRestoration' in history) {
+                history.scrollRestoration = 'manual';
+            }
+            handleHashRouting(window.location.hash, true);
+            
+            // Re-align once layout and assets are fully parsed/loaded
+            window.addEventListener("load", () => {
+                handleHashRouting(window.location.hash, true);
+            });
+        }
+
+
+
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById("theme-toggle");
+        
+        const getPreferredTheme = () => {
+            const storedTheme = localStorage.getItem("theme");
+            if (storedTheme) return storedTheme;
+            return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        };
+
+        const setTheme = (theme) => {
+            if (theme === "dark") {
+                document.documentElement.classList.add("dark");
+            } else {
+                document.documentElement.classList.remove("dark");
+            }
+            localStorage.setItem("theme", theme);
+            
+            if (themeToggle) {
+                const iconName = theme === "dark" ? "sun" : "moon";
+                themeToggle.innerHTML = `Theme/<i id="theme-toggle-icon" class="bi bi-${iconName} inline-block align-middle pointer-events-none ml-0.5"></i>`;
+            }
+        };
+
+        setTheme(getPreferredTheme());
+
+        if (themeToggle) {
+            themeToggle.addEventListener("click", () => {
+                document.documentElement.classList.add("theme-transitioning");
+                const isDark = document.documentElement.classList.contains("dark");
+                setTheme(isDark ? "light" : "dark");
+                setTimeout(() => {
+                    document.documentElement.classList.remove("theme-transitioning");
+                }, 300);
+            });
+        }
+
+        const footerEasterEgg = document.getElementById("footer-easter-egg");
+        if (footerEasterEgg) {
+            footerEasterEgg.addEventListener("click", () => {
+                const rainDuration = 4000;
+                const pfpCount = 30;
+
+                for (let i = 0; i < pfpCount; i += 1) {
+                    const pfp = document.createElement("img");
+                    pfp.src = "pfp.jpg";
+                    pfp.style.position = "fixed";
+                    pfp.style.pointerEvents = "none";
+                    pfp.style.zIndex = "9999";
+                    pfp.style.width = "60px";
+                    pfp.style.height = "60px";
+                    pfp.style.borderRadius = "0px";
+                    pfp.style.objectFit = "cover";
+                    pfp.style.left = `${Math.random() * 100}%`;
+                    pfp.style.top = "-80px";
+
+                    const randomDuration = 2000 + Math.random() * 2000;
+                    const randomDelay = i * 100;
+                    const randomRotationSpeed = Math.random() * 720 - 360;
+                    const randomStartRotation = Math.random() * 360;
+                    pfp.style.animation = `pfpFall ${randomDuration}ms linear ${randomDelay}ms forwards`;
+                    pfp.style.setProperty('--rotation-speed', `${randomRotationSpeed}deg`);
+                    pfp.style.setProperty('--start-rotation', `${randomStartRotation}deg`);
+                    document.body.appendChild(pfp);
+
+                    setTimeout(() => {
+                        pfp.remove();
+                    }, randomDuration + randomDelay);
+                }
+            });
+        }
+
+        const particleCanvas = document.getElementById("interactive-bg");
+        if (particleCanvas && window.initParticleBackground) {
+            const particleApi = window.initParticleBackground(particleCanvas, {
+                toggleButton: document.getElementById("particle-toggle"),
+            });
+            updateCanvasDimensions = particleApi.updateCanvasDimensions;
+        }
+
+
+        const style = document.createElement("style");
+        style.textContent = `
+            @keyframes pfpFall {
+                to {
+                    transform: translateY(100vh) rotate(calc(var(--start-rotation, 0deg) + var(--rotation-speed, 360deg)));
+                    opacity: 0;
+                }
+            }
+            .skill-content {
+                display: grid;
+                grid-template-rows: 0fr;
+                transition: grid-template-rows 0.3s ease-out;
+            }
+            .skill-content.open {
+                grid-template-rows: 1fr;
+            }
+            .skill-content.open > div {
+                opacity: 1;
+            }
+            header a::selection,
+            header a *::selection {
+                background-color: rgb(63, 63, 70) !important;
+                color: #ffffff !important;
+            }
+            .dark header a::selection,
+            .dark header a *::selection {
+                background-color: rgb(212, 212, 216) !important;
+                color: #09090b !important;
+            }
+            .carousel-slides {
+                will-change: transform;
+            }
+        `;
+        document.head.appendChild(style);
+    });
+    </script>
+</body>
+</html>
