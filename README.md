@@ -3,11 +3,11 @@
 This repository builds a static, fully responsive developer portfolio site for GitHub Pages using a custom lightweight static site generator.
 
 ## Key Features
-- **Extremely Customizable**: All portfolio data (user info, sections, projects, experiences, skills) is loaded from a single configuration file (`site.toml`).
-- **Clean Devicon Integration**: Includes built-in support for devicons for quick language and tech stack visual badges.
-- **Fast Build**: Render and compile templates using Python.
-- **GitHub Pages Ready**: Out-of-the-box support for GitHub Actions static deployment.
-- **Automatic Redirects**: Handles redirect pages (e.g. `/resume`) through simple TOML configuration keys.
+- All portfolio data (user info, sections, projects, experiences, skills) is loaded from a single configuration file (`site.toml`).
+- Includes built-in support for devicons for quick language and tech stack visual badges.
+- Render and compile templates using Python.
+- Out-of-the-box support for GitHub Actions deployment.
+- Handles redirect pages (e.g. `/resume`) through simple TOML configuration keys.
 
 ## Project Structure
 - `site.toml` - Template data and configuration (user details, projects, skills, etc.)
