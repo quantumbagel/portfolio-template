@@ -34,12 +34,8 @@ cd <your-repo-name>
 ```
 
 ### 3. Customize Your Profile (`site.toml`)
-Open `site.toml` in your favorite code editor and customize the data fields:
-- **User Information**: Update names, headlines, profile image path, and social links.
-- **About/Bio**: Write your bio paragraphs and rotation taglines under the `[content]` key.
-- **Experiences**: List professional roles, internship history, or education.
-- **Skills**: Group your skills under `languages`, `technologies`, or `tools` with details and dates to calculate automatically.
-- **Projects**: Define project cards. You can include links, categories, skills badges, description details, and even image/video gallery slides for modal overlays.
+Open `site.toml` in your favorite code editor and customize the data fields.
+
 
 > [!TIP]
 > Replace the placeholder `pfp.png` with your own profile picture.
