@@ -408,6 +408,9 @@
             activeCategory = filterValue;
             setActiveFilter(filterValue);
             applyFilterAndSearch();
+            document.querySelectorAll('[id^="modal-"]').forEach((modal) => {
+                pauseModalVideos(modal);
+            });
         };
 
         if (projectFilters) {
@@ -598,6 +601,12 @@
                     modal.style.display = "none";
                     pauseModalVideos(modal);
                 });
+            }
+        });
+
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                document.querySelectorAll("video").forEach((v) => v.pause());
             }
         });
 
