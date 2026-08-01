@@ -832,11 +832,11 @@
         const detailsBtns = document.querySelectorAll(".project-details-btn");
         const closeBtns = document.querySelectorAll(".modal-close-btn");
 
-        const pauseModalVideos = (modal) => {
+        function pauseModalVideos(modal) {
             if (modal) {
                 modal.querySelectorAll("video").forEach((v) => v.pause());
             }
-        };
+        }
 
         const resetCarousel = (modal) => {
             if (modal) {
